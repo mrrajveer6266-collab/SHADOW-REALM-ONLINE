@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: shadow-realm
+    runtime: node
+    plan: starter            # persistent disk needs a paid plan; free plan WIPES the database on every deploy/sleep
+    buildCommand: echo "no build step"
+    startCommand: node --no-warnings server/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DB_FILE
+        value: /var/data/shadow.db
+      - key: AUTH_SECRET
+        generateValue: true
+    disk:
+      name: shadow-data
+      mountPath: /var/data
+      sizeGB: 1

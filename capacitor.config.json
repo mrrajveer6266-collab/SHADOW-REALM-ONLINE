@@ -1,0 +1,7 @@
+{
+  "appId": "com.shadowrealm.game",
+  "appName": "Shadow Realm",
+  "webDir": "client",
+  "server": { "url": "https://YOUR-SERVER.example.com", "cleartext": false },
+  "android": { "allowMixedContent": false }
+}

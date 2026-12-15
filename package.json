@@ -1,0 +1,8 @@
+{
+  "name": "shadow-realm",
+  "version": "2.0.0",
+  "description": "Shadow Realm - anime-style 3D online MMORPG (zero-dependency Node server)",
+  "main": "server/index.js",
+  "scripts": { "start": "node --no-warnings server/index.js", "test": "node --no-warnings server/test/bot-test.js" },
+  "engines": { "node": ">=22.13" }
+}
