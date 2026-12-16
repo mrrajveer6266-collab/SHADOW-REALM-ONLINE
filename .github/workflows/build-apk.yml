@@ -44,7 +44,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y python3-pil
 
       - name: Configure landscape, fullscreen and app icon
-        run: python3 scripts/prepare-android.py
+        run: /usr/bin/python3 scripts/prepare-android.py
 
       - name: Build installable Debug APK
         run: |

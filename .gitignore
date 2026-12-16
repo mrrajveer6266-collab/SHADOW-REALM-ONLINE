@@ -3,3 +3,6 @@ android
 data
 *.db
 *.db-*
+*.backup
+.shadow-backup/
+__pycache__/
