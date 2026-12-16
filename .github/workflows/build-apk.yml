@@ -40,28 +40,11 @@ jobs:
       - name: Sync game assets
         run: npx cap sync android
 
-      - name: Configure landscape orientation
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
+      - name: Install icon generation dependency
+        run: sudo apt-get update && sudo apt-get install -y python3-pil
 
-          path = Path("android/app/src/main/AndroidManifest.xml")
-          text = path.read_text()
-
-          if 'android:screenOrientation="sensorLandscape"' not in text:
-              text, count = re.subn(
-                  r'<activity\b',
-                  '<activity android:screenOrientation="sensorLandscape" android:hardwareAccelerated="true"',
-                  text,
-                  count=1
-              )
-              if count != 1:
-                  raise SystemExit("Could not find Android activity in manifest")
-              path.write_text(text)
-
-          print("Landscape orientation configured.")
-          PY
+      - name: Configure landscape, fullscreen and app icon
+        run: python3 scripts/prepare-android.py
 
       - name: Build installable Debug APK
         run: |

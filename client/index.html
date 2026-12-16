@@ -96,6 +96,96 @@ input[type=text],input[type=password]{padding:11px;border-radius:10px;border:2px
 #over{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:#5008;z-index:60;font-size:28px;font-weight:800;pointer-events:none}
 #fps{position:fixed;bottom:2px;left:50%;font-size:10px;opacity:.6;z-index:99;pointer-events:none}
 .tip{position:fixed;z-index:200;background:#0b0820;border:1px solid var(--vio);padding:8px;border-radius:8px;font-size:12px;pointer-events:none;max-width:200px}
+
+/* ===== SHADOW REALM PREMIUM AUTH UI ===== */
+#auth {
+  overflow-y:auto;
+  justify-content:center;
+  gap:clamp(12px,2.5vh,24px);
+  padding:
+    max(22px,env(safe-area-inset-top))
+    18px
+    max(18px,env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse at 50% 20%,#562c9b66,transparent 48%),
+    radial-gradient(ellipse at 10% 90%,#a52c6540,transparent 45%),
+    linear-gradient(145deg,#080817 0%,#11102a 52%,#080817 100%);
+}
+#auth:before,#auth:after {
+  content:"";
+  position:fixed;
+  width: min(70vw,420px);
+  height:min(70vw,420px);
+  border:1px solid #b05cff22;
+  border-radius:50%;
+  pointer-events:none;
+}
+#auth:before {top:-32%;right:-24%}
+#auth:after {bottom:-40%;left:-25%}
+.auth-brand {position:relative;z-index:1;text-align:center}
+.auth-emblem {
+  width:66px;height:66px;margin:0 auto 12px;
+  display:grid;place-items:center;border-radius:20px;
+  font-size:25px;font-weight:1000;letter-spacing:2px;
+  color:white;background:linear-gradient(145deg,#ff4d6d,#8b45db 60%,#438bff);
+  border:1px solid #ffffff88;
+  box-shadow:0 0 18px #b05cff88,0 0 55px #7a42d955;
+  transform:rotate(-5deg);
+}
+#auth .logo {
+  font-size:clamp(27px,7vw,46px);
+  letter-spacing:.10em;
+  line-height:1.15;
+  filter:drop-shadow(0 0 16px #a64dff99);
+}
+#auth .sub {margin-top:8px;font-size:10px;letter-spacing:.20em;color:#c9b9ed}
+.auth-kicker {
+  color:#ff91bd;font-size:9px;font-weight:800;
+  letter-spacing:.32em;margin-bottom:8px;
+}
+#auth .auth-card {
+  position:relative;z-index:1;
+  width:min(410px,94vw);
+  padding:clamp(20px,5vw,30px);
+  display:flex;flex-direction:column;gap:11px;
+  text-align:left;border-radius:22px;
+  background:linear-gradient(145deg,#1c1735f5,#100e23f7);
+  border:1px solid #bd83ff66;
+  box-shadow:0 18px 65px #000b,0 0 35px #8c43e522;
+}
+.auth-heading {font-size:20px;font-weight:900;letter-spacing:.12em;text-align:center}
+.auth-caption {font-size:12px;color:#aaa2c7;text-align:center;margin-top:-6px;margin-bottom:8px}
+.auth-label {font-size:10px;font-weight:800;letter-spacing:.16em;color:#c7a9ff}
+#auth input[type=text],#auth input[type=password] {
+  height:49px;padding:0 15px;border-radius:12px;
+  border:1px solid #72559c;background:#090817;
+  outline:none;font-size:14px;transition:.2s;
+}
+#auth input:focus {border-color:#d18aff;box-shadow:0 0 0 3px #b05cff22}
+#auth .err {text-align:center;min-height:18px}
+#auth .btn {width:100%;min-height:47px;border-radius:12px;letter-spacing:.07em}
+#auth .auth-primary {
+  margin-top:2px;background:linear-gradient(100deg,#ff4d79,#a34be9 58%,#647cff);
+  box-shadow:0 7px 22px #9a48df55;
+}
+#auth .auth-secondary {background:#211b3c;border:1px solid #7657a5}
+.auth-divider {display:flex;align-items:center;gap:12px;color:#77708f;font-size:9px;letter-spacing:.2em}
+.auth-divider:before,.auth-divider:after {content:"";height:1px;flex:1;background:#ffffff20}
+.auth-foot {text-align:center;color:#8f88a9;font-size:10px}
+.auth-version {position:relative;z-index:1;color:#77708f;font-size:9px;letter-spacing:.22em}
+@media (orientation:landscape) and (max-height:520px) {
+  #auth {flex-direction:row;gap:5vw;padding:12px 5vw}
+  .auth-brand {width:42%;max-width:390px}
+  .auth-emblem {width:48px;height:48px;font-size:19px;margin-bottom:7px}
+  #auth .logo {font-size:clamp(22px,4vw,36px)}
+  #auth .auth-card {width:min(390px,48vw);padding:14px 20px;gap:7px}
+  .auth-heading {font-size:16px}
+  .auth-caption {margin-bottom:2px}
+  #auth input[type=text],#auth input[type=password] {height:39px}
+  #auth .btn {min-height:38px}
+  .auth-version {display:none}
+}
+
 </style>
 </head>
 <body>
@@ -105,11 +195,38 @@ input[type=text],input[type=password]{padding:11px;border-radius:10px;border:2px
 
 <div id="loading" class="scr on"><h1 class="logo">SHADOW REALM</h1><div class="sub" id="loadMsg">Summoning the realm...</div><div class="bar"><i id="loadBar"></i></div></div>
 
+
 <div id="auth" class="scr">
-  <h1 class="logo">SHADOW REALM</h1><div class="sub">Anime Open-World MMORPG</div>
-  <div class="card"><input id="aName" type="text" maxlength="14" placeholder="Hunter account name" autocomplete="username"><input id="aPw" type="password" maxlength="64" placeholder="Password (6+ chars)" autocomplete="current-password">
-  <div class="err" id="aErr"></div>
-  <div style="display:flex;gap:8px;justify-content:center"><button class="btn" id="aLogin">LOGIN</button><button class="btn alt" id="aReg">CREATE ACCOUNT</button></div></div>
+  <div class="auth-brand">
+    <div class="auth-emblem">SR</div>
+    <div class="auth-kicker">THE WORLD OF HUNTERS</div>
+    <h1 class="logo">SHADOW REALM</h1>
+    <div class="sub">ANIME • OPEN WORLD • MMORPG</div>
+  </div>
+
+  <div class="card auth-card">
+    <div class="auth-heading">ENTER THE REALM</div>
+    <div class="auth-caption">Your adventure begins here.</div>
+
+    <label class="auth-label" for="aName">HUNTER NAME</label>
+    <input id="aName" type="text" maxlength="14"
+      placeholder="Enter your account name"
+      autocomplete="username">
+
+    <label class="auth-label" for="aPw">PASSWORD</label>
+    <input id="aPw" type="password" maxlength="64"
+      placeholder="Enter your password"
+      autocomplete="current-password">
+
+    <div class="err" id="aErr"></div>
+
+    <button class="btn auth-primary" id="aLogin">ENTER WORLD</button>
+    <button class="btn alt auth-secondary" id="aReg">CREATE HUNTER ACCOUNT</button>
+
+    <div class="auth-divider"><span>SHADOW REALM</span></div>
+    <div class="auth-foot">Secure account access • Your journey awaits</div>
+  </div>
+  <div class="auth-version">SHADOW REALM ONLINE</div>
 </div>
 
 <div id="create" class="scr">
