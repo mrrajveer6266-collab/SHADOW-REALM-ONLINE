@@ -32,8 +32,10 @@ const near = (p, o, dx = 2) => { p.x = o.x - dx; p.z = o.z; p.ry = Math.PI / 2; 
   bad.close();
 
   const A = await mk(port, 'Alice', 'blade'), B = await mk(port, 'Bobby', 'mage');
-  ok(A.init && A.init.data.skills && Object.keys(A.init.data.monsters).length >= 20, 'init bundle with 20+ monster types');
-  ok(Object.keys(D.BOSSES).length >= 5, 'multiple bosses defined');
+  ok(A.init && A.init.data.skills && Object.keys(A.init.data.monsters).length >= 38, 'Phase 2 roster streams 38+ monster types');
+  ok(Object.keys(D.BOSSES).length >= 10, 'Phase 2 roster defines 10+ original bosses');
+  ok(D.GATES.length >= 9 && D.GATES.every(g => !!D.BOSSES[g.boss]), 'all nine dungeon gates reference valid bosses');
+  ok(['thorn_matriarch','glacial_archon','inferno_emperor','abyssal_marshal'].every(id => D.BOSSES[id] && D.BOSSES[id].armySize >= 5), 'new regional bosses have configured minion armies');
   const pa = A.P, pb = B.P; ok(!!pa && !!pb, 'both players in world');
   const dup = new Bot(port); await dup.ready; dup.send({ t: 'login', name: 'Alice', pw: 'wrongpass' }); ok((await dup.wait('autherr')).msg.includes('Wrong'), 'wrong password rejected'); dup.close();
 

@@ -60,6 +60,30 @@ const MONSTERS = {};
   M('reaper',   'Void Reaper',       'citadel',88, 6500, 470, 5.5, 'charger','#6a2a8a',1.7, 1400),
   M('seer',     'Abyss Seer',        'citadel',94, 6000, 540, 3.4, 'caster','#a05cff', 1.4, 1700),
   M('colossus', 'Citadel Colossus',  'citadel',98, 14000, 620, 2.6, 'tank', '#2a2a40', 3.0, 2300),
+] .forEach(m => { MONSTERS[m.id] = m; });
+
+// Phase 2 world roster: additional original enemies across the existing regions.
+[
+  // Whispering Forest
+  M('moss_stalker', 'Mossveil Stalker', 'forest', 4, 95, 9, 3.8, 'charger', '#557a4d', 1.1, 26),
+  M('spore_oracle', 'Spore Oracle', 'forest', 8, 145, 16, 2.7, 'caster', '#a6c96b', 1.0, 48),
+  M('briar_brute', 'Briarback Brute', 'forest', 13, 520, 27, 1.8, 'tank', '#6d5938', 2.2, 110),
+  // Frostfang Peaks
+  M('glacier_stalker', 'Glacier Stalker', 'frost', 18, 360, 34, 4.8, 'charger', '#8ecbe8', 1.2, 105),
+  M('rime_shaman', 'Rime Shaman', 'frost', 26, 610, 62, 2.8, 'caster', '#8ebeff', 1.3, 175),
+  M('frost_colossus', 'Frostbound Colossus', 'frost', 33, 2100, 88, 2.1, 'tank', '#b8d8e8', 2.8, 310),
+  // Ember Wastes
+  M('ash_reaver', 'Ashen Reaver', 'ember', 38, 1250, 108, 4.8, 'charger', '#bd4937', 1.5, 270),
+  M('cinder_witch', 'Cinder Witch', 'ember', 49, 1900, 148, 2.9, 'caster', '#ff8c4b', 1.2, 390),
+  M('basalt_behemoth', 'Basalt Behemoth', 'ember', 58, 3900, 205, 2.0, 'tank', '#51404a', 3.0, 590),
+  // Gloomveil Marsh
+  M('venom_crawler', 'Venomfen Crawler', 'swamp', 62, 3400, 210, 4.5, 'swarm', '#6d9b56', 1.2, 570),
+  M('rot_speaker', 'Rotwood Speaker', 'swamp', 69, 5100, 255, 2.8, 'caster', '#8b6b9c', 1.5, 730),
+  M('marsh_tyrant', 'Marshland Tyrant', 'swamp', 78, 8500, 350, 2.5, 'tank', '#416b56', 3.1, 980),
+  // Shadow Citadel
+  M('void_hound', 'Voidfang Hound', 'citadel', 83, 9200, 430, 5.8, 'charger', '#694b8c', 1.6, 1250),
+  M('rift_cultist', 'Rift Cultist', 'citadel', 90, 8200, 510, 3.0, 'caster', '#9c63c9', 1.4, 1550),
+  M('obsidian_guard', 'Obsidian Guard', 'citadel', 97, 18000, 680, 2.3, 'tank', '#39364f', 3.2, 2600),
 ].forEach(m => { MONSTERS[m.id] = m; });
 
 // Bosses: pattern list used by server AI. phases by hp%.
@@ -69,7 +93,12 @@ const BOSSES = {
   pyrothrax:   { id: 'pyrothrax',   name: 'Pyrothrax the Burning', lv: 55, hp: 60000,  dmg: 260, speed: 3.4, color: '#ff4a1a', size: 4.0, xp: 7000,  patterns: ['charge', 'fan', 'slam', 'summon'] },
   mirelord:    { id: 'mirelord',    name: 'Mirelord Vorgath',      lv: 75, hp: 140000, dmg: 420, speed: 3.0, color: '#3f9a6a', size: 4.4, xp: 16000, patterns: ['slam', 'summon', 'fan'] },
   umbraxis:    { id: 'umbraxis',    name: 'Umbraxis, Shadow Sovereign', lv: 100, hp: 400000, dmg: 750, speed: 3.6, color: '#7a2aff', size: 5.0, xp: 50000, patterns: ['charge', 'fan', 'slam', 'summon'] },
-  raidtitan:   { id: 'raidtitan',   name: 'Kharon, World Eater',   lv: 100, hp: 2500000, dmg: 900, speed: 2.8, color: '#ff2a6a', size: 6.5, xp: 120000, patterns: ['slam', 'fan', 'charge', 'summon'] },
+  raidtitan:   { id: 'raidtitan',   name: 'Kharon, World Eater',   lv: 100, hp: 2500000, dmg: 900, speed: 2.8, color: '#ff2a6a', size: 6.5, xp: 120000, armySize: 10, patterns: ['slam', 'fan', 'charge', 'summon'] },
+  // Phase 2 original regional bosses. Their armies are spawned by the server AI.
+  thorn_matriarch: { id: 'thorn_matriarch', name: 'Vaelora, Thorn Matriarch', lv: 18, hp: 24000, dmg: 105, speed: 2.6, color: '#5e9a55', size: 4.2, xp: 3600, armySize: 5, patterns: ['slam', 'summon', 'fan'] },
+  glacial_archon: { id: 'glacial_archon', name: 'Nivaryn, Glacial Archon', lv: 42, hp: 92000, dmg: 230, speed: 3.0, color: '#8edfff', size: 4.8, xp: 9800, armySize: 6, patterns: ['fan', 'charge', 'summon', 'slam'] },
+  inferno_emperor: { id: 'inferno_emperor', name: 'Rhazakar, Inferno Emperor', lv: 68, hp: 260000, dmg: 390, speed: 3.3, color: '#ff6633', size: 5.2, xp: 28000, armySize: 8, patterns: ['charge', 'slam', 'fan', 'summon'] },
+  abyssal_marshal: { id: 'abyssal_marshal', name: 'Vorthane, Abyssal Marshal', lv: 96, hp: 720000, dmg: 820, speed: 3.5, color: '#9b4cff', size: 5.8, xp: 82000, armySize: 10, patterns: ['summon', 'fan', 'charge', 'slam'] },
 };
 
 const RANKS = [['E', 1], ['D', 10], ['C', 25], ['B', 40], ['A', 60], ['S', 80], ['SS', 100]];
@@ -179,6 +208,10 @@ const GATES = [
   { id: 'g_ember',  name: 'Gate of Embers', x: 60, z: 60,  boss: 'pyrothrax', baseLv: 52 },
   { id: 'g_swamp',  name: 'Gate of Mire',   x: -60, z: 60, boss: 'mirelord',  baseLv: 74 },
   { id: 'g_void',   name: 'Gate of the Void', x: 0, z: 118, boss: 'umbraxis', baseLv: 95 },
+  { id: 'g_thornheart', name: 'Gate of Thornheart', x: 88, z: -88, boss: 'thorn_matriarch', baseLv: 16 },
+  { id: 'g_glacial', name: 'Gate of the Glacial Crown', x: -112, z: -72, boss: 'glacial_archon', baseLv: 40 },
+  { id: 'g_inferno', name: 'Gate of the Inferno Throne', x: 112, z: 82, boss: 'inferno_emperor', baseLv: 66 },
+  { id: 'g_abyssal', name: 'Gate of the Abyssal Host', x: -92, z: 112, boss: 'abyssal_marshal', baseLv: 94 },
 ];
 
 // Expansion catalogs: original class paths and dimensional companions.

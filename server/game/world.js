@@ -339,7 +339,19 @@ function monsterAI(inst, m, now) {
         if (pat === 'slam') { const x = m.x, z = m.z, r = 7 + m.size; emit(inst, { t: 'fx', k: 'tele', x, z, r, d: 1300 }, m); startPlan(1300, () => aoeHitPlayers(inst, x, z, r, m.dmg * 1.5, def.name)); }
         else if (pat === 'fan') { const n = enraged ? 11 : 7; startPlan(900, () => { for (let i = 0; i < n; i++) { const a = m.ry + (i - (n - 1) / 2) * 0.28; shoot(inst, m, m.x + Math.sin(a) * 10, m.z + Math.cos(a) * 10, m.dmg * 0.8, 14, 'boss'); } }); emit(inst, { t: 'fx', k: 'mwind', on: m.id }, m); }
         else if (pat === 'charge') { const vx = dx / d * 20, vz = dz / d * 20; emit(inst, { t: 'fx', k: 'mwind', on: m.id }, m); startPlan(1800, () => {}, { charge: true, chargeAt: now + 900, vx, vz }); }
-        else if (pat === 'summon') { startPlan(800, () => { const zl = zoneMons(inst.zone || 'forest'); for (let i = 0; i < 3; i++) { const md = pick(zl.length ? zl : zoneMons('forest')); mkMonster(inst, md.id, m.x + rr(-6, 6), m.z + rr(-6, 6), { summoned: true, hpMul: (inst.diffMult || 1) * 0.5, dmgMul: (inst.diffMult || 1) * 0.5 }); } }); emit(inst, { t: 'fx', k: 'mwind', on: m.id }, m); }
+        else if (pat === 'summon') { startPlan(800, () => {
+          const zl = zoneMons(inst.zone || D.zoneAt(m.x, m.z).id);
+          const pool = zl.length ? zl : zoneMons('forest');
+          const armySize = Math.max(1, Math.min(10, def.armySize || (enraged ? 8 : 5)));
+          const currentArmy = [...inst.monsters.values()].filter(x => x.summoned && !x.dead).length;
+          const available = Math.max(0, Math.min(armySize, armySize + 2 - currentArmy));
+          for (let i = 0; i < available; i++) {
+            const md = pick(pool);
+            const a = (i / Math.max(1, available)) * Math.PI * 2 + rr(-0.2, 0.2);
+            const r = rr(5, 10);
+            mkMonster(inst, md.id, m.x + Math.cos(a) * r, m.z + Math.sin(a) * r, { summoned: true, hpMul: (inst.diffMult || 1) * 0.55, dmgMul: (inst.diffMult || 1) * 0.55 });
+          }
+        }); emit(inst, { t: 'fx', k: 'mwind', on: m.id }, m); }
       }
       break;
     }
