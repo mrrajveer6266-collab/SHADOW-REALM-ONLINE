@@ -56,7 +56,34 @@ function initGfx() {
 }
 
 // ============ auth + character creation UI
+
 const authErr = (m) => { $('aErr').textContent = m || ''; };
+
+// Login-screen music toggle uses the existing game audio module.
+let authMusicEnabled = st.settings.music > 0;
+const authMusicButton = $('aMusic');
+
+function updateAuthMusicButton() {
+  if (!authMusicButton) return;
+  authMusicButton.textContent = authMusicEnabled
+    ? '♫ MUSIC: ON'
+    : '♫ MUSIC: OFF';
+  authMusicButton.setAttribute('aria-pressed', String(authMusicEnabled));
+}
+
+if (authMusicButton) {
+  updateAuthMusicButton();
+  authMusicButton.addEventListener('click', () => {
+    audio.init();
+    authMusicEnabled = !authMusicEnabled;
+    audio.setVol(
+      authMusicEnabled ? st.settings.music : 0,
+      st.settings.sfx
+    );
+    updateAuthMusicButton();
+  });
+}
+
 $('aLogin').onclick = () => { audio.init(); authErr(''); net.send({ t: 'login', name: $('aName').value, pw: $('aPw').value }); };
 $('aReg').onclick = () => { audio.init(); authErr(''); net.send({ t: 'register', name: $('aName').value, pw: $('aPw').value }); };
 ['aName', 'aPw'].forEach(i => $(i).addEventListener('keydown', (e) => { if (e.key === 'Enter') $('aLogin').click(); }));

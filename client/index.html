@@ -436,6 +436,185 @@ input[type=text],input[type=password]{padding:11px;border-radius:10px;border:2px
   }
 }
 
+
+
+/* ===== SHADOW REALM LOGIN V3 ===== */
+
+#auth {
+  position:fixed;
+  inset:0;
+  isolation:isolate;
+  overflow-x:hidden;
+  overflow-y:auto;
+  background:#080817;
+}
+
+/* Blurred image fills the complete screen */
+#auth::before {
+  content:"";
+  position:absolute;
+  inset:-25px;
+  z-index:0;
+  pointer-events:none;
+  background:
+    linear-gradient(rgba(5,5,20,.42),rgba(5,5,20,.65)),
+    url("./assets/shadow-realm-world.png") center / cover no-repeat;
+  filter:blur(17px) brightness(.62);
+  transform:scale(1.05);
+}
+
+/* Original image stays completely visible without cropping */
+#auth::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(5,5,20,.12),rgba(5,5,20,.12)),
+    url("./assets/shadow-realm-world.png") center / contain no-repeat;
+  opacity:.96;
+}
+
+#auth > .auth-brand,
+#auth > .auth-card,
+#auth > .auth-version {
+  position:relative;
+  z-index:2;
+}
+
+#auth .auth-brand {
+  text-shadow:0 3px 18px #000;
+}
+
+#auth .auth-card {
+  background:linear-gradient(
+    145deg,
+    rgba(17,13,39,.88),
+    rgba(8,8,25,.94)
+  );
+  border:1px solid rgba(202,155,255,.72);
+  box-shadow:
+    0 24px 75px rgba(0,0,0,.7),
+    0 0 35px rgba(145,78,255,.3),
+    inset 0 1px 0 rgba(255,255,255,.18);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+
+#auth .auth-emblem {
+  animation:srEmblem 4s ease-in-out infinite;
+}
+
+@keyframes srEmblem {
+  0%,100% { transform:translateY(0); filter:brightness(1); }
+  50% { transform:translateY(-5px); filter:brightness(1.2); }
+}
+
+#auth .auth-primary {
+  position:relative;
+  overflow:hidden;
+}
+
+#auth .auth-primary::after {
+  content:"";
+  position:absolute;
+  top:-50%;
+  left:-80%;
+  width:45%;
+  height:200%;
+  transform:rotate(22deg);
+  background:rgba(255,255,255,.22);
+  animation:srShine 4s ease-in-out infinite;
+}
+
+@keyframes srShine {
+  0%,65% { left:-80%; }
+  100% { left:150%; }
+}
+
+#auth .auth-music {
+  position:fixed;
+  z-index:5;
+  top:max(12px,env(safe-area-inset-top));
+  right:max(12px,env(safe-area-inset-right));
+  min-height:38px;
+  padding:8px 14px;
+  border:1px solid rgba(213,174,255,.7);
+  border-radius:30px;
+  color:#fff;
+  background:rgba(17,12,40,.86);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.1em;
+  box-shadow:0 5px 22px #0008,0 0 15px #9d55ff44;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+
+#auth .auth-music:active {
+  transform:scale(.95);
+}
+
+@media (orientation:landscape) and (min-width:650px) {
+  #auth {
+    flex-direction:row;
+    justify-content:space-around;
+    align-items:center;
+    gap:3vw;
+    padding:48px 5vw 18px;
+  }
+
+  #auth .auth-brand {
+    width:43%;
+    max-width:520px;
+  }
+
+  #auth .auth-card {
+    width:min(410px,43vw);
+    max-height:88dvh;
+    overflow-y:auto;
+  }
+}
+
+@media (max-height:520px) {
+  #auth {
+    gap:6px;
+    padding-top:44px;
+    padding-bottom:6px;
+  }
+
+  #auth .auth-emblem {
+    width:40px;
+    height:40px;
+  }
+
+  #auth .auth-card {
+    max-height:84dvh;
+    padding:10px 18px;
+    gap:5px;
+  }
+
+  #auth input[type=text],
+  #auth input[type=password] {
+    height:34px;
+  }
+
+  #auth .auth-primary,
+  #auth .auth-secondary {
+    min-height:33px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  #auth .auth-emblem,
+  #auth .auth-primary::after {
+    animation:none;
+  }
+}
+
+/* ===== END SHADOW REALM LOGIN V3 ===== */
+
 </style>
 </head>
 <body>
@@ -447,6 +626,9 @@ input[type=text],input[type=password]{padding:11px;border-radius:10px;border:2px
 
 
 <div id="auth" class="scr">
+  <button type="button" id="aMusic" class="auth-music"
+    aria-label="Toggle background music">♫ MUSIC: ON</button>
+
   <div class="auth-brand">
     <div class="auth-emblem">SR</div>
     <div class="auth-kicker">THE WORLD OF HUNTERS</div>
